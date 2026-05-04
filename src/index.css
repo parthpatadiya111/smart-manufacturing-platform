@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   DESIGN SYSTEM: Modern Professional Manufacturing Theme
+   Premium Blue & Teal Industrial Palette
+   ───────────────────────────────────────────── */
+
+:root {
+  --primary: #0F766E;      /* Deep Teal - Trust & Innovation */
+  --primary-dark: #115E59; /* Darker Teal */
+  --primary-light: #14B8A6; /* Light Teal */
+  --secondary: #1E3A5F;    /* Navy Blue - Professionalism */
+  --background: #F8FAFC;   /* Clean Slate */
+  --card-bg: #FFFFFF;
+  --border: #E2E8F0;       /* Soft Gray Border */
+  --accent: #F59E0B;       /* Amber - Energy & Precision */
+  --text-primary: #1E293B; /* Slate Gray */
+  --text-secondary: #475569; /* Medium Slate */
+  --text-muted: #94A3B8;   /* Light Slate */
+}
+
+body {
+  @apply bg-background text-text-primary overflow-x-hidden font-body;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   CARDS (High-End Professional Design)
+   ───────────────────────────────────────────── */
+
+.card-light {
+  @apply bg-white rounded-3xl border border-gray-100 transition-all duration-500 shadow-sm;
+  border-top: 4px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtly Elegant Shine Sweep (Teal/Blue Gradient) */
+.card-light::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(20, 184, 166, 0.1),
+      transparent);
+  transform: skewX(-25deg);
+  pointer-events: none;
+  transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-light:hover {
+  @apply -translate-y-2 shadow-lg;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border-color: var(--primary);
+}
+
+.card-light:hover::after {
+  left: 250%;
+}
+
+.card-static {
+  @apply bg-white rounded-3xl border border-gray-100 transition-all duration-500;
+}
+
+.card-static:hover {
+  @apply border-gray-300 bg-slate-50;
+}
+
+/* Numbers turn primary on hover for premium feedback */
+.card-light:hover h1,
+.card-light:hover h2,
+.card-light:hover .text-secondary {
+  color: var(--primary);
+  transition-property: color;
+  transition-duration: 300ms;
+}
+
+/* Global text adjustment on hover for light theme */
+.card-light:hover h1,
+.card-static:hover h1,
+.card-light:hover h2,
+.card-static:hover h2,
+.card-light:hover h3,
+.card-static:hover h3,
+.card-light:hover h4,
+.card-static:hover h4,
+.card-light:hover h5,
+.card-static:hover h5,
+.card-light:hover p,
+.card-static:hover p {
+  color: var(--secondary);
+  transition-property: color;
+  transition-duration: 300ms;
+}
+
+/* Refined Icon Interaction (Subtle & Professional) */
+.card-light:hover .lucide,
+.card-static:hover .lucide {
+  color: var(--primary);
+  transform: scale(1.05);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+   ───────────────────────────────────────────── */
+
+.btn-primary {
+  @apply bg-primary text-white font-semibold px-6 py-3 rounded-xl;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  @apply bg-primary-dark;
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  @apply bg-accent text-white font-semibold px-6 py-3 rounded-xl;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-accent:hover {
+  @apply bg-yellow-600;
+  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-industrial-orange {
+  @apply bg-primary text-white font-semibold px-6 py-3 rounded-xl;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-industrial-orange:hover {
+  @apply bg-primary-dark;
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-outline-orange {
+  @apply px-6 py-3 border-2 border-primary text-primary rounded-xl font-semibold bg-transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline-orange:hover {
+  @apply bg-primary text-white border-primary;
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  @apply px-6 py-3 border-2 border-primary text-primary rounded-xl font-semibold bg-transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline:hover {
+  @apply bg-primary text-white border-primary;
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  @apply px-6 py-3 border-2 border-secondary text-secondary rounded-xl font-semibold bg-transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+  @apply bg-secondary text-white;
+}
+
+/* ─────────────────────────────────────────────
+   FORM INPUTS
+   ───────────────────────────────────────────── */
+
+.input-light {
+  @apply w-full bg-white border border-border rounded-xl px-4 py-3 text-text-primary;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.input-light:focus {
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+}
+
+.input-light::placeholder {
+  @apply text-text-muted;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION UTILITIES
+   ───────────────────────────────────────────── */
+
+.section-padding {
+  @apply py-20 px-4 sm:px-6 lg:px-8;
+}
+
+.section-heading {
+  @apply text-4xl md:text-5xl font-bold font-heading text-secondary mb-4;
+}
+
+.section-subheading {
+  @apply text-lg text-text-secondary max-w-2xl mx-auto;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─────────────────────────────────────────────
+   BADGES
+   ───────────────────────────────────────────── */
+
+.badge-primary {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary bg-opacity-10 text-primary;
+  transition: all 0.3s ease;
+}
+
+.badge-primary:hover {
+  @apply bg-primary text-white;
+}
+
+.badge-accent {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-accent bg-opacity-10 text-accent;
+  transition: all 0.3s ease;
+}
+
+.badge-accent:hover {
+  @apply bg-accent text-white;
+}
+
+.badge-warning {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700;
+}
+
+.badge-danger {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700;
+}
+
+/* ─────────────────────────────────────────────
+   HIDE SCROLLBAR (Cinematic Experience)
+   ───────────────────────────────────────────── */
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+* {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* ─────────────────────────────────────────────
+   SMOOTH TRANSITIONS
+   ───────────────────────────────────────────── */
+
+* {
+  scroll-behavior: smooth;
+}
+
+img {
+  @apply select-none;
+}
+/* ─────────────────────────────────────────────
+   Uiverse Hover Tooltips for Social Icons
+   ───────────────────────────────────────────── */
+
+.uiverse-socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uiverse-socials .icon-content {
+  margin: 0 8px;
+  position: relative;
+}
+.uiverse-socials .icon-content .tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 15px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+  z-index: 10;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.uiverse-socials .icon-content:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: -42px;
+}
+.uiverse-socials .icon-content a {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 28%;
+  color: #fff;
+  background-color: var(--primary);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.uiverse-socials .icon-content a:hover {
+  box-shadow: 3px 2px 25px 0px rgba(0, 0, 0, 0.4);
+}
+.uiverse-socials .icon-content a svg {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+}
+.uiverse-socials .icon-content a .filled {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  transition: all 0.3s ease-in-out;
+  z-index: 0;
+}
+.uiverse-socials .icon-content a:hover .filled {
+  height: 100%;
+}
+.uiverse-socials .icon-content a[data-social="facebook"] .filled,
+.uiverse-socials .icon-content a[data-social="facebook"] ~ .tooltip {
+  background-color: #1877f2;
+}
+.uiverse-socials .icon-content a[data-social="instagram"] .filled,
+.uiverse-socials .icon-content a[data-social="instagram"] ~ .tooltip {
+  background-color: #e1306c;
+}
+.uiverse-socials .icon-content a[data-social="linkedin"] .filled,
+.uiverse-socials .icon-content a[data-social="linkedin"] ~ .tooltip {
+  background-color: #0077b5;
+}
+.uiverse-socials .icon-content a[data-social="mail"] .filled,
+.uiverse-socials .icon-content a[data-social="mail"] ~ .tooltip {
+  background-color: #ea4335;
+}
+.uiverse-socials .icon-content a[data-social="phone"] .filled,
+.uiverse-socials .icon-content a[data-social="phone"] ~ .tooltip {
+  background-color: #25d366;
+}
+.uiverse-socials .icon-content a[data-social="map"] .filled,
+.uiverse-socials .icon-content a[data-social="map"] ~ .tooltip {
+  background-color: #f59e0b;
+}

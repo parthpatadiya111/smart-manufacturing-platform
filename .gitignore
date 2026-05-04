@@ -1,0 +1,8 @@
+node_modules/
+.env
+combined_log.txt
+combined_log_utf8.txt
+combined_log_v2.txt
+combined_log_v2_utf8.txt
+frontend/node_modules/
+backend/node_modules/
